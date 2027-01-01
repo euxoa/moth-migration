@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rare migrant moths in Finland: 15 days ahead</title>
+<style>
+  :root { color-scheme: light; --ink: #191919; --soft: #5c5b55; --line: #dddcd4; --page: #fcfcfb; --blue: #2a78d6; --pale: #cde2fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 20px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 21px; margin: 0; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 0 0 8px; }
+  .soft { color: var(--soft); font-size: 14px; }
+  .replay { border-left: 3px solid var(--ink); padding: 2px 0 2px 12px; margin: 16px 0 0; font-size: 14px; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 40px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--ink); }
+  button:disabled { opacity: .35; cursor: default; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .step { display: flex; align-items: center; gap: 8px; }
+  .step output { min-width: 11.5em; text-align: center; font-size: 15px; }
+  .head { margin: 28px 0 20px; }
+  .head strong { display: block; font-size: clamp(24px, 4.2vw, 36px); line-height: 1.15; font-weight: 650; text-wrap: balance; margin-bottom: 8px; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 20px; }
+  .kinds div { display: flex; }
+  .kinds button { border-radius: 0; } .kinds button:first-child { border-radius: 6px 0 0 6px; } .kinds button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+  .kinds button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .days { display: grid; grid-template-columns: repeat(15, minmax(44px, 1fr)); gap: 2px; overflow-x: auto; padding: 3px; margin: 0 -3px; }
+  .days button { border: 0; border-radius: 4px; padding: 6px 0; font-size: 13px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; font-variant-numeric: tabular-nums; }
+  .days button[aria-pressed=true] { background: #ecebe4; font-weight: 650; }
+  .bar { position: relative; width: 24px; height: 84px; margin: 3px 0 6px; border-bottom: 1px solid var(--soft); }
+  .bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--blue); border-radius: 4px 4px 0 0; }
+  .bar b { position: absolute; left: -5px; right: -5px; height: 0; border-top: 2px solid var(--ink); }
+  .key { display: inline-block; width: 16px; border-top: 2px solid var(--ink); vertical-align: middle; margin-right: 4px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 36px; margin-top: 32px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  svg text { font: 12px system-ui, sans-serif; fill: var(--soft); }
+  .fan { position: relative; } .fan svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--soft); margin: 6px 0; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .legend .rule::before { height: 0; border-top: 2.5px solid var(--c); background: none; vertical-align: 4px; }
+  .legend .dot::before { width: 9px; height: 9px; border-radius: 50%; }
+  .map { position: relative; width: 100%; max-width: 372px; aspect-ratio: 73 / 125; }
+  .map canvas, .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scale { display: flex; max-width: 372px; margin-top: 8px; } .scale i { flex: 1; height: 10px; }
+  .marks { position: relative; max-width: 372px; height: 20px; font-size: 12px; color: var(--soft); } .marks span { position: absolute; transform: translateX(-50%); }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 13px; line-height: 1.35; box-shadow: 0 2px 8px #0002; white-space: pre-line; width: max-content; max-width: 230px; z-index: 2; }
+  .found { margin-top: 24px; } .found ul { margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; columns: 2; } .found i { font-style: italic; }
+  details { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 72ch; } summary { cursor: pointer; font-weight: 600; } details p { margin-top: 8px; }
+  footer { margin-top: 24px; font-size: 13px; color: var(--soft); max-width: 90ch; }
+  label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; min-height: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rare migrant moths in Finland: 15 days ahead</h1>
+    <div class="step"><button id="back" aria-label="Forecast of the day before">←</button><output id="start"></output><button id="on" aria-label="Forecast of the next day">→</button></div>
+  </header>
+  <p class="replay" id="replay" hidden></p>
+  <section class="head"><strong id="headline"></strong><p class="soft" id="under"></p></section>
+  <div class="kinds">
+    <div role="group" aria-label="What is shown"><button data-kind="arrivals">Arriving</button><button data-kind="present">Present</button></div>
+    <span class="soft" id="explain"></span>
+  </div>
+  <section>
+    <h2 id="strip-title"></h2>
+    <p class="soft"><span class="key"></span>how often that happens at this time of the year. Choose a day for the map.</p>
+    <div class="days" id="days"></div>
+  </section>
+  <div class="two">
+    <section>
+      <h2 id="fan-title"></h2>
+      <div class="legend" id="legend"></div>
+      <div class="fan" id="fan"></div>
+      <label id="came-label" hidden><input type="checkbox" id="came" checked> Show what came afterwards</label>
+      <div class="found" id="found"></div>
+    </section>
+    <section>
+      <h2 id="map-title"></h2>
+      <p class="soft">Average of the forecasts, times the usual for the place and date</p>
+      <div class="map" id="map"><canvas width="365" height="625"></canvas></div>
+      <div class="scale" id="scale"></div><div class="marks" id="marks"></div>
+    </section>
+  </div>
+  <details>
+    <summary>How to read this</summary>
+    <p>Some moths that do not live in Finland are blown or fly here from the south and south-east when the weather is right. This page tells how good the weather is for that, by a model fitted to finds since 2010. It uses warmth and wind at some 1.5 km, and whether the air came from the south-east of Europe in the last three days.</p>
+    <p><b>Arriving</b> is for the new ones of that day. <b>Present</b> is for those that have arrived and are still around to be found: about half are gone in four days. So the number present rises and falls later and more slowly than arrivals.</p>
+    <p><b>The usual</b> is the average for the same date in 2010 to 2026. Twice the usual may still be few moths. The model says nothing of single species, nor of how many people are out looking.</p>
+    <p><b>The chances</b> are shares of <span id="members">50</span> forecasts that start from slightly different weather. Where they part, nobody knows yet. Skill has been tested to nine days ahead, and the chances themselves have not been checked against enough cases. The last days are untested.</p>
+    <p><b>The pale north</b>: rare migrants are hardly ever reported there, so the forecast cannot be tested.</p>
+  </details>
+  <footer>Weather: ECMWF open data (CC BY 4.0), and ERA5, Copernicus Climate Change Service. Finds: Finnish Biodiversity Information Facility, laji.fi (CC BY 4.0). Border: Statistics Finland (CC BY 4.0). Changed and combined here.</footer>
+</main>
+<script>
+"use strict";
+const data = {};
+function put(name, value) { data[name] = value; }
+</script>
+<!-- data -->
+<script>
+"use strict";
+const $ = id => document.getElementById(id), BLUE = "#2a78d6", INK = "#191919", SOFT = "#5c5b55";
+const state = { start: "", kind: "arrivals", day: 0 };
+const load = name => name in data ? Promise.resolve() : new Promise(done => {
+  const s = document.createElement("script");
+  s.src = `data/${name}.js`; s.onload = s.onerror = done; document.head.append(s);
+});
+const plus = (day, n) => new Date(Date.parse(day) + n * 864e5);
+const show = (d, options) => d.toLocaleDateString("en-GB", { timeZone: "UTC", ...options }).replace("Sept", "Sep");
+const long = d => show(d, { weekday: "short", day: "numeric", month: "short" });
+const per = c => c > .95 ? "over 95%" : c < .05 ? "under 5%" : `${Math.round(100 * c)}%`;
+const short = c => c > .95 ? ">95%" : c < .05 ? "<5%" : `${Math.round(100 * c)}%`;
+const times = f => f >= 1 ? `${f < 10 ? f.toFixed(1) : Math.round(f)}×` : `${f.toFixed(1)}×`;
+function make(tag, attributes = {}, text) {
+  const svg = ["svg", "path", "line", "circle", "text", "rect", "g"].includes(tag);
+  const e = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const now = () => data[state.start];
+// index of a day of the forecast in the file of what came
+const at = day => Math.round((plus(state.start, day) - Date.parse(data.came.first)) / 864e5);
+const known = () => data.came && $("came").checked;
+const finds = day => data.came.finds.filter(f => f[0] === at(day));
+
+// "31 Aug, 3–5 Sep" from indices of days
+function ranges(days) {
+  const runs = [];
+  for (const i of days) { if (runs.length && runs.at(-1)[1] === i - 1) runs.at(-1)[1] = i; else runs.push([i, i]); }
+  const name = (i, options) => show(plus(state.start, i), options), full = { day: "numeric", month: "short" };
+  return runs.map(([a, b]) => a === b ? name(a, full) : `${name(a, name(a, { month: "short" }) === name(b, { month: "short" }) ? { day: "numeric" } : full)}–${name(b, full)}`).join(", ");
+}
+
+function headline() {
+  const d = now(), [near, far] = d[state.kind].weeks, often = d.often[state.kind].weeks, chance = d[state.kind].chance;
+  const what = state.kind === "arrivals" ? "Strong arrivals" : "Many migrants";
+  const likely = chance.flatMap((c, i) => c >= .5 ? [i] : []), possible = chance.flatMap((c, i) => c >= .25 && c < .5 ? [i] : []);
+  $("headline").textContent = likely.length ? `${what} likely ${ranges(likely)}` + (possible.length ? `, possible ${ranges(possible)}` : "")
+    : possible.length ? `${what} possible ${ranges(possible)}` : state.kind === "arrivals" ? "No strong arrivals in sight" : "No unusual numbers in sight";
+  $("under").textContent = `Chance of at least one such day: ${per(near)} in the first week (usually ${per(often[0])} at this time of the year), ${per(far)} in the second (usually ${per(often[1])}). ` +
+    `Such a day has at least twice the usual for the date, in southern Finland. Likely is a chance of 50% or more, possible 25%.`;
+  $("explain").textContent = state.kind === "arrivals" ? "New ones coming in that day." : "Those that have come and are still here to be found.";
+  $("strip-title").textContent = `Chance of at least twice the usual ${state.kind === "arrivals" ? "arriving" : "present"}`;
+}
+
+function strip() {
+  const d = now()[state.kind], often = now().often[state.kind].day;
+  $("days").replaceChildren(...d.chance.map((c, i) => {
+    const day = plus(state.start, i), b = make("button", { "aria-pressed": i === state.day, "aria-label": `${long(day)}: ${per(c)}, usually ${per(often[i])}` });
+    b.append(make("span", {}, short(c)));
+    const bar = make("span", { class: "bar" });
+    bar.append(make("i", { style: `height:${100 * c}%` }), make("b", { style: `bottom:${100 * often[i]}%` }));
+    b.append(bar, make("span", {}, show(day, { weekday: "short" })), make("span", {}, show(day, { day: "numeric", month: "short" })));
+    b.onclick = () => { state.day = i; draw(); $("days").children[i].focus({ preventScroll: true }); };
+    return b;
+  }));
+}
+
+function beside(tip, x, width, top) {
+  const w = tip.offsetWidth;
+  tip.style.top = `${top}px`;
+  tip.style.left = `${Math.max(0, x + 14 + w <= width ? x + 14 : Math.min(x - 14 - w, width - w))}px`;
+}
+
+function fan() {
+  const d = now(), k = d[state.kind], W = Math.max(330, $("fan").clientWidth), H = 330, left = 48, right = 16, top = 10, bottom = 50, n = d.before + 15;
+  const x = i => left + (i + d.before + .5) * (W - left - right) / n, low = -3, high = 4.3;
+  const y = f => top + (high - Math.max(low, Math.min(high, Math.log2(f)))) / (high - low) * (H - top - bottom);
+  const s = make("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Times the usual by day; the same numbers are shown when a day is pointed at" });
+  const line = p => p.map(([i, f], j) => `${j ? "L" : "M"}${x(i).toFixed(1)} ${y(f).toFixed(1)}`).join("");
+  const width = (W - left - right) / n;
+  s.append(make("rect", { x: x(state.day) - width / 2, y: top, width, height: H - top - bottom, fill: "#ecebe4" }));
+  for (const f of [.125, .25, .5, 1, 2, 4, 8, 16]) {
+    s.append(make("line", { x1: left, x2: W - right, y1: y(f), y2: y(f), stroke: f === 1 ? SOFT : "#e6e5de", "stroke-width": 1 }));
+    s.append(make("text", { x: left - 6, y: y(f) + 4, "text-anchor": "end" }, f === 1 ? "usual" : f < 1 ? `1/${1 / f}` : `${f}×`));
+  }
+  const last = [-1, k.past[d.before - 1]];
+  for (const [a, b, colour] of [[0, 3, "#dbe9fb"], [1, 2, "#a9cbf4"]]) {
+    const up = k.bands[b].map((f, i) => [i, f]), down = k.bands[a].map((f, i) => [i, f]).reverse();
+    s.append(make("path", { d: line([last, ...up, ...down]) + "Z", fill: colour }));
+  }
+  s.append(make("path", { d: line(k.past.map((f, i) => [i - d.before, f])), fill: "none", stroke: INK, "stroke-width": 2 }));
+  s.append(make("path", { d: line([last, ...k.mean.map((f, i) => [i, f])]), fill: "none", stroke: BLUE, "stroke-width": 2.5 }));
+  s.append(make("line", { x1: x(-.5), x2: x(-.5), y1: top, y2: H - bottom, stroke: SOFT, "stroke-dasharray": "3 3" }));
+  const every = W < 480 ? 5 : 3;
+  for (let i = -d.before; i < 15; i += every) s.append(make("text", { x: x(i), y: H - bottom + 18, "text-anchor": "middle" }, show(plus(state.start, i), { day: "numeric", month: "short" })));
+  if (data.came) {
+    s.append(make("text", { x: left - 6, y: H - 10, "text-anchor": "end" }, "finds"));
+    for (let i = -d.before; i < (known() ? 15 : 0); i++) {
+      const m = finds(i).length;
+      if (m && W < 480) s.append(make("circle", { cx: x(i), cy: H - 14, r: Math.sqrt(m), fill: INK }));
+      else if (m) s.append(make("text", { x: x(i), y: H - 10, "text-anchor": "middle", style: `fill:${INK};font-weight:600` }, m));
+    }
+    if (known()) s.append(make("path", { d: line([last, ...k.mean.map((_, i) => [i, data.came[state.kind][at(i)]]).filter(q => q[1] !== undefined)]), fill: "none", stroke: INK, "stroke-width": 1.8, "stroke-dasharray": "5 3" }));
+  }
+  const tip = make("div", { class: "tip", hidden: "" });
+  s.onpointermove = e => {
+    const r = s.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * W - left) / width) - d.before;
+    if (i < -d.before || i > 14) { tip.hidden = true; return; }
+    const rows = [long(plus(state.start, i))];
+    if (i < 0) rows.push(`${times(k.past[i + d.before])} the usual`);
+    else {
+      rows.push(`average ${times(k.mean[i])} the usual`, `80% of forecasts ${times(k.bands[0][i])} to ${times(k.bands[3][i])}`);
+      const c = known() && data.came[state.kind][at(i)];
+      if (c) rows.push(`came: ${times(c)}`);
+    }
+    if (data.came && (i < 0 || known())) rows.push(`finds: ${finds(i).length}`);
+    tip.textContent = rows.join("\n"); tip.hidden = false;
+    beside(tip, x(i) / W * r.width, r.width, 8);
+  };
+  s.onpointerleave = () => { tip.hidden = true; };
+  s.onclick = e => { const r = s.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * W - left) / width) - d.before; if (i >= 0 && i < 15) { state.day = i; draw(); } };
+  $("fan").replaceChildren(s, tip);
+  $("fan-title").textContent = `Southern Finland, ${state.kind === "arrivals" ? "arriving" : "present"}, times the usual for the date`;
+  const keys = [["average of the forecasts", BLUE, "rule"], ["half of them", "#a9cbf4", ""], ["80% of them", "#dbe9fb", ""], [known() ? "with the weather that came (dashed after the start)" : "weather until the start", INK, "rule"]];
+  $("legend").replaceChildren(...keys.map(([t, c, kind]) => make("span", { class: kind, style: `--c:${c}` }, t)));
+}
+
+// place of a point of the map in the grid of the weather, between the points of the net
+function place(u, v) {
+  const b = data.base, i = Math.min(v * 10, 9.999), j = Math.min(u * 8, 7.999), r = Math.floor(i), c = Math.floor(j), p = i - r, q = j - c;
+  const mean = g => (1 - p) * ((1 - q) * g[r][c] + q * g[r][c + 1]) + p * ((1 - q) * g[r + 1][c] + q * g[r + 1][c + 1]);
+  return [Math.max(0, Math.min(b.shape[0] - 1.001, mean(b.rows))), Math.max(0, Math.min(b.shape[1] - 1.001, mean(b.columns)))];
+}
+function value(grid, [i, j]) {
+  const m = data.base.shape[1], r = Math.floor(i), c = Math.floor(j), p = i - r, q = j - c, a = r * m + c;
+  return (1 - p) * ((1 - q) * grid[a] + q * grid[a + 1]) + p * ((1 - q) * grid[a + m] + q * grid[a + m + 1]);
+}
+let places;
+function map() {
+  const b = data.base, k = now()[state.kind], grid = k.map[state.day], box = $("map"), canvas = box.querySelector("canvas");
+  const w = canvas.width, h = canvas.height, c = canvas.getContext("2d"), image = c.createImageData(w, h);
+  places ??= Array.from({ length: w * h }, (_, i) => place((i % w + .5) / w, (Math.floor(i / w) + .5) / h));
+  const limits = b.levels.map(f => 10 * Math.log2(f)), colours = b.colours.map(x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)));
+  const pale = (b.frame[3] - b.sparse_north) / (b.frame[3] - b.frame[2]) * h;
+  for (let i = 0; i < w * h; i++) {
+    const f = value(grid, places[i]);
+    let j = 0; while (j < limits.length && f >= limits[j]) j++;
+    const mix = Math.floor(i / w) < pale ? .6 : 0;
+    for (let q = 0; q < 3; q++) image.data[4 * i + q] = colours[j][q] * (1 - mix) + 255 * mix;
+    image.data[4 * i + 3] = 255;
+  }
+  c.putImageData(image, 0, 0);
+  box.querySelector("svg")?.remove(); box.querySelector(".tip")?.remove();
+  const s = make("svg", { viewBox: "0 0 73 125", role: "img", "aria-label": "Map of Finland" });
+  s.append(make("path", { d: b.border, fill: "none", stroke: INK, "stroke-width": .28 }));
+  const north = b.frame[3] - b.sparse_north;
+  s.append(make("line", { x1: 0, x2: 73, y1: north, y2: north, stroke: SOFT, "stroke-width": .25, "stroke-dasharray": "1 1" }));
+  s.append(make("text", { x: 1.5, y: north - 1.5, style: "font-size:2.7px;letter-spacing:0;paint-order:stroke;stroke:#fff;stroke-width:.9px" }, "too few finds north of this to test the forecast"));
+  if (known()) {
+    const squares = {};
+    for (const [, , n, e] of finds(state.day)) squares[[n, e]] = (squares[[n, e]] || 0) + 1;
+    for (const [key, m] of Object.entries(squares)) {
+      const [n, e] = key.split(",").map(Number);
+      s.append(make("circle", { cx: e + .5 - b.frame[0], cy: b.frame[3] - n - .5, r: .9 * Math.sqrt(m), fill: INK, stroke: "#fff", "stroke-width": .35 }));
+    }
+  }
+  const tip = make("div", { class: "tip", hidden: "" });
+  box.onpointermove = e => {
+    const r = box.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+    if (u < 0 || u > 1 || v < 0 || v > 1) return;
+    const p = place(u, v), chance = value(k.map_chance[state.day], p) / 100;
+    tip.textContent = `average ${times(2 ** (value(grid, p) / 10))} the usual\n${per(chance)} chance of twice the usual`; tip.hidden = false;
+    beside(tip, u * r.width, r.width, v * r.height + (v > .85 ? -58 : 14));
+  };
+  box.onpointerleave = () => { tip.hidden = true; };
+  box.append(s, tip);
+  $("map-title").textContent = `${state.kind === "arrivals" ? "Arriving" : "Present"} on ${long(plus(state.start, state.day))}`;
+  $("scale").replaceChildren(...b.colours.map(x => make("i", { style: `background:${x}` })));
+  $("marks").replaceChildren(...b.levels.map((f, i) => make("span", { style: `left:${100 * (i + 1) / b.colours.length}%` }, f < 1 ? `1/${Math.round(10 / f) / 10}` : `${f}×`)));
+}
+
+function found() {
+  const box = $("found"); box.replaceChildren();
+  if (!known()) return;
+  const list = finds(state.day), count = {};
+  for (const [, name] of list) count[name] = (count[name] || 0) + 1;
+  box.append(make("h2", {}, `Found on ${long(plus(state.start, state.day))}, in the south`));
+  box.append(make("p", { class: "soft" }, list.length ? "By species, the number of 10 km squares. The forecast did not know of these. Traps emptied after several days are left out." : "No finds of rare migrants dated to this day."));
+  const names = make("ul");
+  for (const [name, m] of Object.entries(count).sort((a, b) => b[1] - a[1])) { const li = make("li"); li.append(make("i", {}, name), ` ${m}`); names.append(li); }
+  box.append(names);
+}
+
+function draw() {
+  const i = data.starts.indexOf(state.start);
+  $("start").textContent = `Forecast of ${show(plus(state.start, 0), { day: "numeric", month: "short", year: "numeric" })}`;
+  $("back").disabled = i === 0; $("on").disabled = i === data.starts.length - 1;
+  document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === state.kind));
+  $("came-label").hidden = $("replay").hidden = !data.came;
+  if (data.came) $("replay").textContent = `A replay of ${state.start.slice(0, 4)}, not a forecast of today. These are the weather forecasts that were made then, and the model has not seen the finds of that year.`;
+  $("members").textContent = now().members;
+  headline(); strip(); fan(); map(); found();
+}
+async function go(start) {
+  // the day chosen stays the same date when it is in the next forecast too
+  const date = state.start && plus(state.start, state.day);
+  await load(start); state.start = start;
+  const day = date ? Math.round((date - Date.parse(start)) / 864e5) : 0;
+  state.day = Math.max(0, Math.min(14, day));
+  if (!date) { const c = now()[state.kind].chance.slice(0, 7); state.day = c.indexOf(Math.max(...c)); }
+  history.replaceState(null, "", `#${start}`); draw();
+}
+let width = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== width && state.start) { width = innerWidth; draw(); } });
+const move = n => { const s = data.starts[data.starts.indexOf(state.start) + n]; if (s) go(s); };
+$("back").onclick = () => move(-1); $("on").onclick = () => move(1); $("came").onchange = draw;
+document.querySelectorAll("[data-kind]").forEach(b => { b.onclick = () => { state.kind = b.dataset.kind; draw(); }; });
+Promise.all(["base", "starts", "came"].map(load)).then(() => {
+  if (!data.starts || !data.base) { $("headline").textContent = "The forecasts could not be loaded"; return; }
+  const wanted = location.hash.slice(1);
+  go(data.starts.includes(wanted) ? wanted : data.starts.at(data.came ? 0 : -1));
+});
+</script>
+</body>
+</html>
