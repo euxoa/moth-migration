@@ -34,6 +34,7 @@
   .bar { position: relative; width: 24px; height: 84px; margin: 3px 0 6px; border-bottom: 1px solid var(--soft); }
   .bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--blue); border-radius: 4px 4px 0 0; }
   .bar b { position: absolute; left: -5px; right: -5px; height: 0; border-top: 2px solid var(--ink); }
+  .days .late { color: var(--soft); } .late .bar i { background: #a9cbf4; } .late .bar b { border-color: #a3a29a; }
   .key { display: inline-block; width: 16px; border-top: 2px solid var(--ink); vertical-align: middle; margin-right: 4px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 36px; margin-top: 32px; }
   @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
@@ -68,7 +69,7 @@
   </div>
   <section>
     <h2 id="strip-title"></h2>
-    <p class="soft"><span class="key"></span>how often that happens at this time of the year. Choose a day for the map.</p>
+    <p class="soft"><span class="key"></span>how often that happens at this time of the year. Choose a day for the map. The paler ones, ten or more days ahead, tell little more than the time of the year.</p>
     <div class="days" id="days"></div>
   </section>
   <div class="two">
@@ -81,7 +82,7 @@
     </section>
     <section>
       <h2 id="map-title"></h2>
-      <p class="soft">Average of the forecasts, times the usual for the place and date</p>
+      <p class="soft">Average of the forecasts, times the usual for the place and date<span id="map-late">. So far ahead it is a rough guess.</span></p>
       <div class="map" id="map"><canvas width="365" height="625"></canvas></div>
       <div class="scale" id="scale"></div><div class="marks" id="marks"></div>
     </section>
@@ -91,7 +92,7 @@
     <p>Some moths that do not live in Finland are blown or fly here from the south and south-east when the weather is right. This page tells how good the weather is for that, by a model fitted to finds since 2010. It uses warmth and wind at some 1.5 km, and whether the air came from the south-east of Europe in the last three days.</p>
     <p><b>Arriving</b> is for the new ones of that day. <b>Present</b> is for those that have arrived and are still around to be found: about half are gone in four days. So the number present rises and falls later and more slowly than arrivals.</p>
     <p><b>The usual</b> is the average for the same date in 2010 to 2026. Twice the usual may still be few moths. The model says nothing of single species, nor of how many people are out looking.</p>
-    <p><b>The chances</b> are shares of <span id="members">50</span> forecasts that start from slightly different weather. Where they part, nobody knows yet. Skill has been tested to nine days ahead, and the chances themselves have not been checked against enough cases. The last days are untested.</p>
+    <p><b>The chances</b> are shares of <span id="members">50</span> forecasts that start from slightly different weather. Where they part, nobody knows yet. Checked against the weather that came in 2024 to 2026, strong days came about as often as the chances said up to nine days ahead. Ten or more days ahead, drawn paler, the forecast tells little more than the time of the year does, and strong arrivals came somewhat more often than it said. This was a check of the weather forecasts, not of whether moths were found.</p>
     <p><b>The pale north</b>: rare migrants are hardly ever reported there, so the forecast cannot be tested.</p>
   </details>
   <footer>Weather: ECMWF open data (CC BY 4.0), and ERA5, Copernicus Climate Change Service. Finds: Finnish Biodiversity Information Facility, laji.fi (CC BY 4.0). Border: Statistics Finland (CC BY 4.0). Changed and combined here.</footer>
@@ -106,6 +107,7 @@ function put(name, value) { data[name] = value; }
 "use strict";
 const $ = id => document.getElementById(id), BLUE = "#2a78d6", INK = "#191919", SOFT = "#5c5b55";
 const state = { start: "", kind: "arrivals", day: 0 };
+const LATE = 10; // days ahead from which the forecast has hardly any skill (experiments/calibration.py)
 const load = name => name in data ? Promise.resolve() : new Promise(done => {
   const s = document.createElement("script");
   s.src = `data/${name}.js`; s.onload = s.onerror = done; document.head.append(s);
@@ -152,7 +154,7 @@ function headline() {
 function strip() {
   const d = now()[state.kind], often = now().often[state.kind].day;
   $("days").replaceChildren(...d.chance.map((c, i) => {
-    const day = plus(state.start, i), b = make("button", { "aria-pressed": i === state.day, "aria-label": `${long(day)}: ${per(c)}, usually ${per(often[i])}` });
+    const day = plus(state.start, i), b = make("button", { class: i < LATE ? "" : "late", "aria-pressed": i === state.day, "aria-label": `${long(day)}: ${per(c)}, usually ${per(often[i])}${i < LATE ? "" : ", uncertain"}` });
     b.append(make("span", {}, short(c)));
     const bar = make("span", { class: "bar" });
     bar.append(make("i", { style: `height:${100 * c}%` }), make("b", { style: `bottom:${100 * often[i]}%` }));
@@ -187,6 +189,8 @@ function fan() {
   }
   s.append(make("path", { d: line(k.past.map((f, i) => [i - d.before, f])), fill: "none", stroke: INK, "stroke-width": 2 }));
   s.append(make("path", { d: line([last, ...k.mean.map((f, i) => [i, f])]), fill: "none", stroke: BLUE, "stroke-width": 2.5 }));
+  s.append(make("rect", { x: x(LATE - .5), y: top, width: W - right - x(LATE - .5), height: H - top - bottom, fill: "#fcfcfb", opacity: .55 }));
+  s.append(make("text", { x: W - right - 4, y: top + 14, "text-anchor": "end" }, "little skill"));
   s.append(make("line", { x1: x(-.5), x2: x(-.5), y1: top, y2: H - bottom, stroke: SOFT, "stroke-dasharray": "3 3" }));
   const every = W < 480 ? 5 : 3;
   for (let i = -d.before; i < 15; i += every) s.append(make("text", { x: x(i), y: H - bottom + 18, "text-anchor": "middle" }, show(plus(state.start, i), { day: "numeric", month: "short" })));
@@ -272,6 +276,7 @@ function map() {
   box.onpointerleave = () => { tip.hidden = true; };
   box.append(s, tip);
   $("map-title").textContent = `${state.kind === "arrivals" ? "Arriving" : "Present"} on ${long(plus(state.start, state.day))}`;
+  $("map-late").hidden = state.day < LATE; canvas.style.opacity = $("scale").style.opacity = state.day < LATE ? 1 : .6;
   $("scale").replaceChildren(...b.colours.map(x => make("i", { style: `background:${x}` })));
   $("marks").replaceChildren(...b.levels.map((f, i) => make("span", { style: `left:${100 * (i + 1) / b.colours.length}%` }, f < 1 ? `1/${Math.round(10 / f) / 10}` : `${f}×`)));
 }
